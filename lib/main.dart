@@ -12,6 +12,7 @@ class MyWidget extends StatefulWidget {
 
 class _MyWidgetState extends State<MyWidget> {
   @override
+  int compteur = 0 ;
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
@@ -20,10 +21,40 @@ class _MyWidgetState extends State<MyWidget> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text("Atelier 4 - StatefulWidget"),
+          Text("La valeur du compteur est : $compteur") ,
+          ElevatedButton(
+            onPressed: () {
+            setState(() {
+              compteur++;
+            });
+            },
+            child: Text("Incrémenter"),
+          ),
+          ElevatedButton(
+            onPressed: () {
+            setState(() {
+              compteur--;
+            });
+            },
+            child: Text("Decrémenter"),
+          ),
+          ElevatedButton(
+            onPressed: () {
+            setState(() {
+              compteur=0;
+            });
+            },
+            child: Text("Initialiser"),
+          ),
+
         ],
-      ),
+      ),  
     ),
   ),
   );
   }
 }
+
+
+
+             
